@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Ensure Leaflet map tiles and controls are unaffected by Tailwind v4 img resets */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background-color: #e2e8f0;
+}
+
+.leaflet-container .leaflet-tile,
+.leaflet-container img.leaflet-tile {
+  max-width: none !important;
+  max-height: none !important;
+}
+
+.leaflet-div-icon {
+  background: transparent;
+  border: none;
+}
+
+.sheltered-leaflet-tooltip {
+  background-color: rgba(255, 255, 255, 0.96) !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 0.5rem !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08) !important;
+  color: #0f172a !important;
+  font-family: var(--font-sans) !important;
+  padding: 6px 10px !important;
+}
+
+.sheltered-leaflet-tooltip::before {
+  display: none !important;
+}
+
+/* Disqus embed.js parseColor() only supports rgb/rgba/hex/named colors, not Tailwind v4 oklch() */
+html,
+body {
+  background-color: rgb(248, 250, 252);
+  color: rgb(15, 23, 42);
+}
+
+#disqus_thread {
+  color: rgb(15, 23, 42);
+  background-color: rgb(255, 255, 255);
+  color-scheme: light;
+}
+
+#disqus_thread span,
+#disqus_thread p,
+#disqus_thread div {
+  color: rgb(15, 23, 42);
+}
+
+#disqus_thread a,
+#disqus_thread a:link,
+#disqus_thread a:visited,
+#disqus_thread a:hover {
+  color: rgb(37, 99, 235);
+}
